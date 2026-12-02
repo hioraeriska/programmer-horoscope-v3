@@ -6,9 +6,20 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
-  "Uranus shakes your postmortem: the root cause is a typo, the action item is a meeting, and the meeting is already booked.";
+// The line is assembled from labeled beats so each beat can be
+// checked on its own; the joined text is the entry, unchanged.
+const BEATS = [
+  "Uranus shakes your postmortem: ",
+  "the root cause is a typo, ",
+  "the action item is a meeting, ",
+  "and the meeting is already booked.",
+];
+const LINE = BEATS.join("");
+
+function writeEntry(outDir: string, text: string): void {
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, "entry.txt"), text, "utf8");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+writeEntry(outDir, LINE);
